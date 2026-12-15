@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Şile Kurye</title>
+<meta name="claude:search" content="Şile Kurye, tarayıcıda oynanan 3 boyutlu bir açık dünya kurye oyunu. Oyuncu gerçek Şile haritasında motorla gezer, sipariş alır, soğumadan teslim eder, para kazanıp motorunu geliştirir. Low-poly deniz kasabası, trafik, deniz feneri ve üniversite kampüsü var. GTA tarzı, motor, teslimat, browser game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#10262e;--mut:#4d646c;--paper:#fff;--sea:#0c5f6e;--red:#e23b22;--blue:#12579b;--line:#d5e0e2;--ok:#1f8a4c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#0c5f6e;color:var(--ink);font:500 16px/1.4 Overpass,"Trebuchet MS",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+button{font:700 16px/1.2 Overpass,"Trebuchet MS",sans-serif;color:inherit;border:0;border-radius:8px;min-height:44px;padding:10px 16px;background:#e6eef0;cursor:pointer;touch-action:manipulation}
+button:hover{background:#d6e3e6}
+button:focus-visible{outline:3px solid #ffc53d;outline-offset:2px}
+button.go{background:var(--red);color:#fff}button.go:hover{background:#c32f18}
+button:disabled{opacity:.5;cursor:default}
+kbd{font:700 13px/1 Overpass,sans-serif;border:1.5px solid currentColor;border-radius:4px;padding:3px 6px 1px;display:inline-block}
+[hidden]{display:none!important}
+
+.hud{position:fixed;pointer-events:none;z-index:2}
+.plate{background:var(--paper);border-radius:10px;box-shadow:0 3px 14px #0b1e2640}
+#tl{left:14px;top:14px;display:grid;gap:8px;justify-items:start;max-width:min(300px,46vw)}
+#street{background:var(--blue);color:#fff;border:2px solid #fff;outline:2px solid var(--blue);border-radius:5px;padding:7px 14px 5px;font-weight:700;font-size:18px;line-height:1.15;margin:2px}
+#street.cad{background:#b3221a;outline-color:#b3221a}
+#street small{display:block;font-weight:500;font-size:13px}
+#chap{padding:8px 12px 7px;font-size:14px}
+#chap b{display:block;font-size:15px}
+#pips{display:flex;gap:4px;margin-top:5px}#pips i{width:22px;height:7px;border-radius:2px;background:var(--line)}#pips i.on{background:var(--red)}
+#tr{right:14px;top:14px;display:grid;gap:8px;justify-items:end}
+#cash{padding:7px 14px 5px;font-weight:900;font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+#star{font-size:14px;font-weight:700;padding:6px 12px 5px}
+#btns{display:flex;gap:6px;pointer-events:auto}#btns button{background:#fff;box-shadow:0 3px 14px #0b1e2640;padding:8px 12px;font-size:14px}
+#job{left:50%;top:14px;transform:translateX(-50%);width:min(340px,calc(100vw - 28px));padding:10px 14px}
+#job b{display:block;font-size:17px;line-height:1.2}
+#job p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+#job .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+#job .dist{font-weight:900;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:72px 1fr 38px;gap:8px;align-items:center;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+.bar span:last-child{text-align:right;font-weight:700}
+.bar div{height:9px;border-radius:3px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:100%;background:var(--red);transform-origin:0 50%}
+#hp i{background:var(--sea)}
+#bl{left:14px;bottom:14px}
+#mini{display:block;width:196px;height:196px;border-radius:50%;border:4px solid #fff;box-shadow:0 3px 14px #0b1e2640;background:#8cc3cf}
+#br{right:14px;bottom:14px;padding:8px 16px 6px;text-align:right;line-height:1}
+#spd{font-weight:900;font-size:44px;font-variant-numeric:tabular-nums}#br small{font-size:14px;font-weight:700;margin-left:4px}
+#hint{left:50%;bottom:22px;transform:translateX(-50%);background:#10262ee0;color:#fff;border-radius:8px;padding:9px 14px 7px;font-size:15px;width:max-content;max-width:min(460px,calc(100vw - 32px));text-align:center}
+#toast{left:50%;top:38%;transform:translate(-50%,-50%);text-align:center;color:#fff;text-shadow:0 2px 10px #06141a,0 0 3px #06141a;font-weight:700;font-size:19px;width:min(520px,92vw);opacity:0;transition:opacity .25s}
+#toast b{display:block;font-weight:900;font-size:40px;line-height:1.05}
+#toast.on{opacity:1}
+#offers{right:14px;top:50%;transform:translateY(-50%);width:min(312px,calc(100vw - 28px));pointer-events:auto;padding:12px}
+#offers h2{font-size:17px;margin:0 0 8px;line-height:1.2}
+#offers .o{display:grid;grid-template-columns:1fr auto;gap:0 10px;width:100%;text-align:left;background:#eef4f5;margin-top:6px;padding:9px 12px 7px;font-weight:500;font-size:14px;line-height:1.3}
+#offers .o:hover{background:#dbe8ea}
+#offers .o b{font-size:16px}#offers .o .pay{font-weight:900;font-size:19px;color:var(--red);text-align:right}#offers .o span{color:var(--mut)}
+#offers .o .km{text-align:right;white-space:nowrap}
+.fade{position:fixed;inset:0;background:#06323c;opacity:0;pointer-events:none;transition:opacity .25s;z-index:1}.fade.on{opacity:1}
+
+.touch{display:none}
+.t-on .touch{display:block}
+.touch button{position:fixed;z-index:3;width:66px;height:66px;border-radius:50%;background:#ffffffd9;padding:0;font-size:15px;box-shadow:0 3px 14px #0b1e2640;touch-action:none}
+.touch svg{width:26px;height:26px;display:block;margin:auto}
+#tL{left:18px;bottom:26px}#tR{left:98px;bottom:26px}
+#tG{right:18px;bottom:26px;width:84px!important;height:84px!important;background:var(--red)!important;color:#fff}
+#tB{right:114px;bottom:26px}#tE{right:26px;bottom:124px}#tH{right:104px;bottom:108px;width:54px!important;height:54px!important}
+.t-on #br{bottom:auto;top:118px;padding:6px 12px 4px}.t-on #spd{font-size:26px}
+.t-on #bl{bottom:auto;top:126px}.t-on #mini{width:118px;height:118px}
+.t-on #hint{bottom:216px}
+
+.modal{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#0a2a33a6;padding:16px;overflow:auto;touch-action:auto}
+.modal>div{background:#fff;border-radius:14px;width:min(520px,100%);padding:22px 24px;max-height:100%;overflow:auto}
+.modal h2{font-weight:900;font-size:32px;line-height:1.05;margin:0 0 8px}
+.modal p{margin:0 0 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.up{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+.up b{font-size:18px}.up p{margin:0;font-size:14px;color:var(--mut)}.up button{grid-row:1/4;grid-column:2;min-width:104px}
+.lv{display:flex;gap:4px;margin-top:5px}.lv i{width:34px;height:8px;border-radius:2px;background:var(--line)}.lv i.on{background:var(--sea)}
+#mapm>div{width:min(1280px,100%);padding:14px}
+#mapm .scroll{overflow:auto;border-radius:8px;background:#8cc3cf}
+#mapm canvas{display:block}
+#mapm .acts{justify-content:space-between;align-items:center;margin-top:10px;font-size:14px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;align-items:center}dt{white-space:nowrap}dd{margin:0}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.sum b{display:block;font-weight:900;font-size:28px;line-height:1.1}.sum div{font-size:14px;color:var(--mut)}.sum b{color:var(--ink)}
+
+#start{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,5vw,56px);color:#fff;background:linear-gradient(90deg,#06323ce0 0,#06323c8c 42%,#06323c00 72%);overflow:auto;touch-action:auto}
+#start h1{font-weight:900;font-size:clamp(52px,10vw,104px);line-height:.92;margin:0 0 14px;letter-spacing:-.02em}
+#start p{max-width:30em;margin:0 0 18px;font-size:17px}
+#start .acts button{font-size:18px;padding:14px 26px;color:var(--ink)}#start .acts button.go{color:#fff}
+#load{width:min(320px,100%);height:10px;background:#ffffff40;border-radius:3px;overflow:hidden;margin:8px 0 6px}#load i{display:block;height:100%;width:100%;background:#fff;transform:scaleX(.04);transform-origin:0 50%;transition:transform .2s}
+#start footer{font-size:13px;max-width:44em;margin-top:24px}#start a,#mapm a{color:inherit}
+.keys{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin-top:18px}
+.t-on .keys{display:none}
+@media(max-width:760px){
+ #job{top:114px;left:14px;right:14px;transform:none;width:auto}
+ #tl{max-width:56vw}#chap{display:none}#street{font-size:16px;padding:6px 10px 4px}
+ #star{display:none}#btns button{padding:6px 10px;font-size:13px}#cash{font-size:22px}
+ #offers{top:auto;bottom:18px;left:14px;right:14px;width:auto;transform:none}
+ .t-on #offers{bottom:14px;z-index:4}
+ #bl{bottom:14px}#mini{width:140px;height:140px}
+ .t-on #bl{top:232px;bottom:auto}.t-on #br{top:232px}
+ #tr{gap:6px}
+ .offering .touch button{opacity:0;pointer-events:none}
+ .offering #bl,.offering #br{visibility:hidden}
+}
+@media(max-width:760px) and (min-width:561px){.sum b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){#toast,.fade,#load i{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Oyun alanı"></canvas>
+<div class="fade" id="fade"></div>
+
+<div id="hud" hidden>
+  <div class="hud" id="tl">
+    <div id="street"><span id="sname">Şile</span><small id="sdist">Merkez</small></div>
+    <div class="plate" id="chap"><b id="cname"></b><span id="cprog"></span><div id="pips"></div></div>
+  </div>
+  <div class="hud plate" id="job" hidden>
+    <div class="row"><b id="jt"></b><span class="dist" id="jd"></span></div>
+    <p id="jn"></p>
+    <div class="bar" id="heat"><span>Sıcaklık</span><div><i></i></div><span></span></div>
+    <div class="bar" id="hp"><span>Paket</span><div><i></i></div><span></span></div>
+  </div>
+  <div class="hud" id="tr">
+    <div class="plate" id="cash">₺0</div>
+    <div class="plate" id="star"></div>
+    <div id="btns"><button id="bGar">Garaj</button><button id="bMap">Harita</button><button id="bMenu">Menü</button></div>
+  </div>
+  <div class="hud plate" id="offers" hidden><h2>Yeni siparişler</h2><div id="olist"></div></div>
+  <div class="hud" id="bl"><canvas id="mini" width="392" height="392"></canvas></div>
+  <div class="hud plate" id="br"><span id="spd">0</span><small>km/sa</small></div>
+  <div class="hud" id="hint" hidden></div>
+  <div class="hud" id="toast" role="status"></div>
+  <div class="touch">
+    <button id="tL" aria-label="Sola dön"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg></button>
+    <button id="tR" aria-label="Sağa dön"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4 8 8-8 8"/></svg></button>
+    <button id="tG">Gaz</button><button id="tB">Fren</button><button id="tE">İn</button><button id="tH">Korna</button>
+  </div>
+</div>
+
+<div class="modal" id="gar" hidden><div><h2>Garaj</h2><p>Kazandığın parayla motorunu geliştir.</p><div id="ups"></div><div class="acts"><button class="go" data-close>Yola dön</button></div></div></div>
+<div class="modal" id="mapm" hidden><div><div class="scroll"><canvas id="big"></canvas></div><div class="acts"><span>Harita verisi © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıda bulunanlar</span><button class="go" data-close>Kapat</button></div></div></div>
+<div class="modal" id="menu" hidden><div><h2>Durakladı</h2>
+  <dl><dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>Sür ya da yürü (ok tuşları da olur)</dd><dt><kbd>Boşluk</kbd></dt><dd>El freni, virajda kaydırır</dd><dt><kbd>E</kbd></dt><dd>Motordan in, motora bin</dd><dt><kbd>Shift</kbd></dt><dd>Yürürken koş</dd><dt><kbd>M</kbd> <kbd>G</kbd></dt><dd>Harita, garaj</dd><dt><kbd>H</kbd></dt><dd>Korna</dd><dt><kbd>R</kbd></dt><dd>Sıkışınca yola dön</dd><dt>Fare</dt><dd>Basılı tutup sürükle, etrafa bak</dd></dl>
+  <div class="acts"><button class="go" data-close>Devam et</button><button id="bSnd">Sesi kapat</button><button id="bDrop">Siparişi bırak</button><button id="bNew">Baştan başla</button></div></div></div>
+<div class="modal" id="card" hidden><div><h2 id="kt"></h2><p id="kp"></p><div class="sum" id="ks" hidden></div><div class="acts"><button class="go" id="kb"></button></div></div></div>
+
+<div id="start">
+  <div>
+    <h1>Şile Kurye</h1>
+    <p>Gerçek Şile sokaklarında motorlu kuryesin. Siparişi al, soğumadan yetiştir, kazandığınla motorunu geliştir. Çarşıdan başla, gece kampüste finale kalanları doyur.</p>
+    <div id="ld"><div id="load"><i></i></div><span id="lt">Şile yükleniyor</span></div>
+    <div class="acts" id="sa" hidden><button class="go" id="bStart">Oyna</button><button id="bCont" hidden>Kaldığın yerden</button></div>
+    <div class="keys"><span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> sür</span><span><kbd>Boşluk</kbd> kaydır</span><span><kbd>E</kbd> in ve bin</span><span><kbd>M</kbd> harita</span></div>
+  </div>
+  <footer>Sokaklar, binalar ve sahil gerçek: harita verisi © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıda bulunanlar. Yükseklikler: Terrain Tiles (SRTM). Dükkânlar, müşteriler ve siparişler kurgudur. Öğrenci projesidir, hiçbir kurumla resmî bağı yoktur.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script src="sile.js"></script>
+<script src="world.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
