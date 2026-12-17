@@ -60,18 +60,18 @@ Files:
 
 ## 5. How I worked with AI
 
-- **Tools:** [TOOLS, for example Claude, Antigravity]
+- **Tools:** Claude (game code, map data processing, report drafts), Google Gemini (the five images), GitHub Pages (publishing).
 - **Three prompts that worked best:**
-  1. [PROMPT 1]
-  2. [PROMPT 2]
-  3. [PROMPT 3]
-- **One agent mistake I fixed:** [WHAT WENT WRONG AND HOW YOU FIXED IT]
-- **The most important design change and why:** [CHANGE AND REASON]
-- **One AI suggestion I rejected and why:** [SUGGESTION AND REASON]
+  1. "Make a 3D browser game where I am a food courier on a scooter in Şile. Use the real streets, buildings and coastline of Şile, with orders, route arrows and a garage for upgrades."
+  2. The image prompt for the cover (see section 3). Ending every image prompt with the same style sentence made all five images look like one family.
+  3. "Put these five images into the game: the cover on the start screen and one image on each chapter card, and add a share card so the link shows a preview."
+- **One agent mistake I fixed:** after the cover image was added to the start screen, the white title and text were hard to read over the bright sky. I asked for a dark teal gradient behind the text, and a separate top to bottom gradient for phones, so the text is readable on every screen.
+- **The most important design change and why:** the start screen first showed only the 3D lighthouse view, which takes a few seconds to load. I changed it to show my cover image while the world loads and then fade into the live 3D view. This way the idea is clear from the first second.
+- **One AI suggestion I rejected and why:** when renaming my repository to `project` became confusing, the AI suggested creating a brand new repository. I kept my existing repository and only renamed it, so the commit history and the GitHub Pages settings stayed the same.
 
 ## 6. Challenges and what I learned
 
-[WRITE 3 TO 5 SENTENCES. Ideas: turning real map data into a playable world, making the scooter feel good to ride, keeping it fast on phones (the game lowers resolution automatically on slow devices), touch controls for mobile.]
+The hardest part was turning real map data into a world you can actually ride in: roads, buildings and terrain heights all had to match, and the scooter had to collide with buildings but still pass under arches. Keeping it fast was another challenge, so the game lowers its resolution on slow devices and uses fewer cars and people on phones. I also learned that small details decide whether a site works online: exact file names, keeping `index.html` at the top level and a clean repository name. Most of all, I learned that AI writes code quickly, but I still have to test every step, read the code and decide what stays.
 
 ## 7. Sources and licenses
 
