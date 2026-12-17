@@ -33,9 +33,9 @@ const VIEWS = [
 ];
 const PLACES = [['Merkez', -100, -20], ['Hacıkasım', -204, -333], ['Çavuş', -373, 900], ['Balibey', 700, 100], ['Balibey', 1537, 506], ['Kumbaba', -2588, 1050], ['Işık Üniversitesi', -4050, 727], ['Ayazma', -900, 450], ['Uzunkum', -1700, 900]];
 const CHAP = [
-  { n: 'Çarşı', need: 4, tod: .12, t: 'Çarşıda ilk gün', p: 'Ekrana gelen siparişlerden birini seç. Yoldaki oklar önce dükkâna, sonra müşteriye götürür. Işıklı halkanın içinde yavaşlaman yeter. Yemek soğudukça yıldızın düşer.' },
-  { n: 'Sahil', need: 4, tod: 1, t: 'Sahil mesaisi', p: 'Gün batıyor, Kumbaba ve Balibey de sipariş vermeye başladı. Yollar uzadı. Garajda motoruna bakmak için iyi bir zaman.' },
-  { n: 'Kampüs', need: 4, tod: 2, t: 'Kampüs gecesi', p: 'Hava karardı, Işık Üniversitesi’nde final haftası. Yurtlar acıktı. Kampüs batıda, uzun yolu göze al.' }
+  { n: 'Çarşı', need: 4, tod: .12, img: ['carsi', 'Kiremit çatılı çarşı sokağı, taş fırının önünde kırmızı kurye motoru'], t: 'Çarşıda ilk gün', p: 'Ekrana gelen siparişlerden birini seç. Yoldaki oklar önce dükkâna, sonra müşteriye götürür. Işıklı halkanın içinde yavaşlaman yeter. Yemek soğudukça yıldızın düşer.' },
+  { n: 'Sahil', need: 4, tod: 1, img: ['sahil', 'Gün batımında derenin denize kavuştuğu kumsal ve sahil yolunda kurye'], t: 'Sahil mesaisi', p: 'Gün batıyor, Kumbaba ve Balibey de sipariş vermeye başladı. Yollar uzadı. Garajda motoruna bakmak için iyi bir zaman.' },
+  { n: 'Kampüs', need: 4, tod: 2, img: ['kampus', 'Gece turuncu, mavi ve bordo yurt binaları, kapıya gelen kurye'], t: 'Kampüs gecesi', p: 'Hava karardı, Işık Üniversitesi’nde final haftası. Yurtlar acıktı. Kampüs batıda, uzun yolu göze al.' }
 ];
 const SAY = { 5: ['Dumanı üstünde geldi, eline sağlık.', 'Bu ne hız, ışınlandın mı?'], 4: ['Hızlısın, teşekkürler.', 'Hâlâ sıcak, süper.'], 3: ['İdare eder, biraz ılımış.', 'Geldi ya, ona da şükür.'], 2: ['Bunu biraz ısıtmam gerekecek.', 'Yolda mola mı verdin?'], 1: ['Buz gibi olmuş.', 'Paketin hâli ne böyle?'] };
 const UPS = [['m', 'Motor', 'Daha yüksek hız, daha seri kalkış'], ['l', 'Lastik', 'Virajda tutuş, toprakta hız'], ['c', 'Termos çanta', 'Yemek daha geç soğur, darbeden korunur']], COST = [200, 450, 900];
@@ -233,7 +233,7 @@ let toT; function toast(b, s) { const e = $('toast'); e.replaceChildren(); if (b
 const open = id => { paused = true; $(id).hidden = false; for (const k in key) key[k] = false; inp.l = inp.r = inp.g = inp.b = 0; const b = $(id).querySelector('button.go'); b && b.focus({ preventScroll: true }); };
 const modal = () => ['gar', 'mapm', 'menu', 'card'].find(i => !$(i).hidden);
 const shut = id => { $(id).hidden = true; paused = !!modal(); if (!paused) cv.focus({ preventScroll: true }); };
-function card(t, p, b, fn, sum) { $('kt').textContent = t; $('kp').textContent = p; $('kb').textContent = b; $('ks').hidden = !sum; if (sum) $('ks').replaceChildren(...sum.map(([v, l]) => { const d = document.createElement('div'), q = document.createElement('b'); q.textContent = v; d.append(q, l); return d; })); $('kb').onclick = () => { shut('card'); fn && fn(); }; open('card'); }
+function card(t, p, b, fn, sum, img) { const im = $('kimg'); im.hidden = !img; if (img) { im.src = 'images/' + img[0] + '.webp'; im.alt = img[1]; } $('kt').textContent = t; $('kp').textContent = p; $('kb').textContent = b; $('ks').hidden = !sum; if (sum) $('ks').replaceChildren(...sum.map(([v, l]) => { const d = document.createElement('div'), q = document.createElement('b'); q.textContent = v; d.append(q, l); return d; })); $('kb').onclick = () => { shut('card'); fn && fn(); }; open('card'); }
 function hud() {
   $('cash').textContent = tl(st.money); $('star').textContent = st.done ? `${(st.stars / st.done).toFixed(1).replace('.', ',')} yıldız, ${st.done} teslimat` : 'İlk teslimatını yap';
   const c = CHAP[st.ch]; $('cname').textContent = st.fin ? 'Serbest mesai' : phase === 'final' || (job && job.fin) ? 'Final gecesi' : c.n; $('cprog').textContent = st.fin ? 'Tüm Şile açık' : job && job.fin ? '3 yurt, tek sefer' : `${st.inCh}/${c.need} teslimat`;
@@ -276,10 +276,10 @@ function arrive() {
 }
 function clear() { job = null; tgt = null; route = null; mark.visible = false; phase = 'idle'; $('job').hidden = true; setTimeout(() => { if (phase !== 'deliver') cust.g.visible = false; }, 2300); }
 function next() {
-  if (st.ch < 2) { st.ch++; st.inCh = 0; todT = CHAP[st.ch].tod; save(); hud(); const c = CHAP[st.ch]; return card(c.t, c.p, 'Başla', newOffers); }
+  if (st.ch < 2) { st.ch++; st.inCh = 0; todT = CHAP[st.ch].tod; save(); hud(); const c = CHAP[st.ch]; return card(c.t, c.p, 'Başla', newOffers, null, c.img); }
   finalCard();
 }
-function finalCard() { phase = 'final'; hud(); card('Final gecesi', 'Üç yurt aynı anda sipariş verdi. Kampüs Kahve’den üç paketi al; Turuncu, Mavi ve Bordo Yurt’a süre bitmeden yetiştir. Bu, mesainin son işi.', 'Hazırım', startFinal); }
+function finalCard() { phase = 'final'; hud(); card('Final gecesi', 'Üç yurt aynı anda sipariş verdi. Kampüs Kahve’den üç paketi al; Turuncu, Mavi ve Bordo Yurt’a süre bitmeden yetiştir. Bu, mesainin son işi.', 'Hazırım', startFinal, null, ['final', 'Kurye çantasında üç paket, kahveler ve tostlar']); }
 function startFinal() {
   const L = ['Turuncu Yurt', 'Mavi Yurt', 'Bordo Yurt'].map(n => { const d = DROPS.find(q => q.n === n); d.c = d.c || curb(d.x, d.z); return d; }), pk = PICKS.find(p => p.n === 'Kampüs Kahve'); let len = 0, a = pk.c; for (const d of L) { len += path(tree(d.c.p), a.x, a.z).len; a = d.c; }
   job = { fin: 1, k: 0, L, pk, dr: L[0], item: 'kahve ve tost', got: 0, t: 0, hp: 100, lim: len / 13 + 30, par: 1 }; phase = 'pickup'; aim(pk.c); $('job').hidden = false; $('jt').textContent = pk.n; $('jn').textContent = 'Üç paketi al'; $('heat').hidden = $('hp').hidden = true; hud();
@@ -287,7 +287,7 @@ function startFinal() {
 function endFinal(ok) {
   if (!ok) { clear(); phase = 'final'; return card('Süre doldu', 'Yurtlar aç kaldı ama gece uzun. Virajlarda el frenini kullanmayı dene.', 'Tekrar dene', startFinal); }
   st.fin = 1; st.money += 1000; st.done++; st.stars += 5; cust.joy = 3; ding(5); clear(); save(); hud();
-  setTimeout(() => card('Şile’nin kuryesi', 'Finaller kurtuldu, kampüs doydu. Artık bütün Şile’de serbestçe çalışabilirsin.', 'Serbest devam et', newOffers, [[st.done, 'teslimat'], [(st.stars / st.done).toFixed(1).replace('.', ','), 'yıldız ortalaması'], [`${st.found.length}/${VIEWS.length}`, 'manzara noktası']]), 2400);
+  setTimeout(() => card('Şile’nin kuryesi', 'Finaller kurtuldu, kampüs doydu. Artık bütün Şile’de serbestçe çalışabilirsin.', 'Serbest devam et', newOffers, [[st.done, 'teslimat'], [(st.stars / st.done).toFixed(1).replace('.', ','), 'yıldız ortalaması'], [`${st.found.length}/${VIEWS.length}`, 'manzara noktası']], ['cover', 'Kırmızı motorlu kurye, arkada Şile Feneri']), 2400);
 }
 function drop() { if (!job) return; const f = job.fin; clear(); if (f) { phase = 'final'; finalCard(); } else newOffers(); }
 
@@ -390,9 +390,9 @@ let sure = 0; $('bNew').onclick = () => { if (!sure) { sure = 1; $('bNew').textC
 
 function play() {
   started = true; $('start').hidden = true; $('hud').hidden = false; P.mode = 'bike'; const at = st.ch === 2 || st.fin ? [-3900, 740] : st.ch === 1 ? [-2500, 1200] : [-172, 10]; toRoad(...(st.ch === 2 && !st.inCh ? [-2700, 1100] : at)); for (const c of cars) { c.on = false; c.m.visible = false; } const c = CHAP[st.ch]; tod = todT = st.fin ? 1 : c.tod; cam.fov = 60; hud(); cust.g.visible = false;
-  if (st.fin) { paused = false; newOffers(); } else if (st.inCh >= c.need) next(); else card(c.t, c.p, 'Başla', newOffers);
+  if (st.fin) { paused = false; newOffers(); } else if (st.inCh >= c.need) next(); else card(c.t, c.p, 'Başla', newOffers, null, c.img);
 }
-async function boot(snap) {
+async function boot() {
   const step = (f, t) => { $('load').firstChild.style.transform = `scaleX(${f})`; $('lt').textContent = t; return new Promise(r => setTimeout(r, 20)); };
   size(); await step(.05, 'Motor ısınıyor'); try { await document.fonts.load('900 40px Overpass'); } catch (e) {}
   await W.init(scene, step); for (const o of W.far) o.s = o.m.boundingSphere;
@@ -400,11 +400,8 @@ async function boot(snap) {
   for (let i = 0; i < (touch ? 14 : 26); i++) makeCar(i); for (let i = 0; i < (touch ? 7 : 14); i++) makePed(i);
   const pole = new Buf(); for (const p of PICKS) { const c = p.c, e = p.c.p.s.hw + 2 - Math.min(p.c.p.d, p.c.p.s.hw - .8); let x = c.x + c.ux * e, z = c.z + c.uz * e; const h = W.collide(x, z, .5, 0); if (h) { x = h.x; z = h.z; } const y = terr(x, z), a = Math.atan2(-c.ux, -c.uz); pole.geo(cy, mat4(x, y + 1.8, z, 0, .06, 3.6, .06), col('#3c464b')); board(p.n, x - c.ux * .09, y + 3.6, z - c.uz * .09, a); W.addSolid(x, z, .15); }
   { const p = nearRoad(-3780, 840, 400, 5), s = p.s, x = p.x - (s.bz - s.az) / s.len * (s.hw + 4), z = p.z + (s.bx - s.ax) / s.len * (s.hw + 4), y = terr(x, z); pole.geo(bx, mat4(x, y + 1.6, z, 0, 8.4, 3.4, .5), col('#f3f0e8')); for (const k of [-1, 1]) board('Işık Üniversitesi', x, y + 2.1, z + k * .27, k > 0 ? 0 : Math.PI, 7.6, '#f3f0e8', '#8d2740', 1.5); }
-  scene.add(mesh(pole)); tod = todT = 1.12; W.setTod(tod); tick(.016); $('ld').hidden = true; $('sa').hidden = false; const sv = load(); $('bCont').hidden = !sv; $('bStart').onclick = () => { audio(); if (sv) { st = fresh(); } play(); }; $('bCont').onclick = () => { audio(); st = sv; play(); }; if (sv) { $('bStart').textContent = 'Baştan oyna'; $('bStart').classList.remove('go'); $('bCont').classList.add('go'); }
-  prev = performance.now(); requestAnimationFrame(loop); if (snap && snap.st) { st = snap.st; play(); }
+  scene.add(mesh(pole)); tod = todT = 1.12; W.setTod(tod); tick(.016); $('ld').hidden = true; $('sa').hidden = false; $('start').classList.add('ready'); const sv = load(); $('bCont').hidden = !sv; $('bStart').onclick = () => { audio(); if (sv) { st = fresh(); } play(); }; $('bCont').onclick = () => { audio(); st = sv; play(); }; if (sv) { $('bStart').textContent = 'Baştan oyna'; $('bStart').classList.remove('go'); $('bCont').classList.add('go'); }
+  prev = performance.now(); requestAnimationFrame(loop);
 }
-const H = window.claude && window.claude.hot; if (H && H.snapshot) H.snapshot(() => started ? { st } : {});
-const go = s => boot(s).catch(e => { console.error(e); $('lt').textContent = 'Bir şey ters gitti: ' + e.message; });
-H && H.ready ? H.ready(go) : go((H && H.data) || null);
-window.SK = { P, W, cars, peds, cam, ren, scene, key, tick, take, aim, place, toRoad, get st() { return st; }, set st(v) { st = v; }, get job() { return job; }, get phase() { return phase; }, get offers() { return offers; }, get route() { return route; }, get tgt() { return tgt; }, set tod(v) { tod = todT = v; } };
+boot().catch(e => { console.error(e); $('lt').textContent = 'Bir şey ters gitti: ' + e.message; });
 })();

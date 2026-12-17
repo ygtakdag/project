@@ -20,8 +20,12 @@ Low-poly seaside town with flat colours. Courier red `#e23b22`, ink `#10262e`, s
 
 ## Images
 
-- `images/cover.webp`: AI cover image, courier on a scooter with the Şile lighthouse
-- All 3D models are made in code with three.js
+- `images/cover.webp`: courier on a scooter with the Şile lighthouse (start screen, share card)
+- `images/carsi.webp`: market street with a stone oven (chapter 1)
+- `images/sahil.webp`: beach at sunset where the river meets the sea (chapter 2)
+- `images/kampus.webp`: campus at night with orange, blue and burgundy dorms (chapter 3)
+- `images/final.webp`: delivery box with coffee and toasts (final night)
+- All five made with Google Gemini. All 3D models are made in code with three.js
 
 ## Libraries (maximum 3)
 

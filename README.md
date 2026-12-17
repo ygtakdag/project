@@ -34,10 +34,15 @@ The game has three chapters (Çarşı by day, Sahil at sunset, Kampüs at night)
   - Lines `#d5e0e2`
   - Success green `#1f8a4c` (found viewpoints)
 - **Fonts:** Overpass (900 for headings and numbers, 500/700 for text). The street name plate copies the look of Turkish street signs.
-- **Images:** all 3D models (scooter, rider, cars, boats, buildings, lighthouse, castle) are generated in code with three.js. There are no downloaded models. The cover image in `images/` was made with AI.
-  - Tool: [TOOL NAME]
-  - Style sentence: low-poly 3D illustration, warm afternoon light, flat colours, clean shapes
-  - Example prompt: "Low-poly 3D illustration of a food courier on a red and white scooter riding along a seaside street in a small Turkish town with a black and white striped lighthouse, warm afternoon light, flat colours, no text"
+- **Images:** five images in `images/`, all made with AI by me:
+  - `cover.webp`: start screen background and share card
+  - `carsi.webp`, `sahil.webp`, `kampus.webp`: one picture for each chapter card
+  - `final.webp`: the final night card
+  - All 3D models (scooter, rider, cars, boats, buildings, lighthouse, castle) are generated in code with three.js. There are no downloaded models.
+  - Images were resized to 1280 px wide and saved as WebP (43 to 73 KB each).
+  - Tool: Google Gemini
+  - Style sentence: Low-poly 3D illustration, flat colours, soft shadows, warm light, main colours red #e23b22 and teal #0c5f6e, no text, no logos, no visible faces, wide 16:9.
+  - Example prompt: "A food courier in a red jacket and white helmet riding a red and white scooter with a red delivery box, on a seaside street of a small Turkish town, a black and white striped octagonal lighthouse on a green hill behind, blue sea. Low-poly 3D illustration, flat colours, soft shadows, warm afternoon light, main colours red #e23b22 and teal #0c5f6e, no text, no logos, no visible faces, wide 16:9."
 
 ## 4. Technologies and libraries
 
