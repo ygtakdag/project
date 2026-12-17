@@ -12,7 +12,7 @@
 
 **Who is it for?** Işık University students and anyone who knows Şile. Players can recognise real streets, the lighthouse, Ağlayan Kaya, Kumbaba beach and the campus.
 
-**What makes it different?** The town is not invented. Streets, buildings, the coastline and the terrain heights come from real map data (OpenStreetMap and SRTM elevation), so you can ride the actual road from the town centre to the campus. It is a new game made from scratch. It is not an extension of the course game Şile Hikâyeleri.
+**What makes it different?** The town is not invented. Streets, buildings, the coastline and the terrain heights come from real map data (OpenStreetMap and SRTM elevation), so you can ride the actual road from the town centre to the campus. It extends the course campus game: the original game takes place only on the Işık University campus, and I added the whole town of Şile, a scooter courier and a delivery story around it (see section 8).
 
 ## 2. Signature interaction
 
@@ -84,3 +84,12 @@ The hardest part was turning real map data into a world you can actually ride in
 - **Icons:** drawn as inline SVG for this project.
 
 Shops, customers and orders are fictional. This is a student project and has no official connection to any institution.
+
+## 8. Campus game extension
+
+The course campus game takes place only on the Işık University campus. My additions:
+
+- **All of Şile as a playable world:** the town centre, the harbour, the lighthouse, Ağlayan Kaya, Kumbaba and Balibey are built from real map data, and the road connects them to the campus.
+- **A scooter courier and a new mission system:** orders from 13 shops to real addresses, route arrows, a heat bar, crash damage, star ratings, tips and a garage with three upgrades.
+- **New missions:** three chapters (Çarşı by day, Sahil at sunset, Kampüs at night, four deliveries each) and a final mission with three dorm deliveries against the clock, plus eight viewpoints to discover.
+- **My own images:** five AI images made for the start screen and the chapter cards (see section 3).
